@@ -157,6 +157,27 @@ ACharacter
         ├── ACeilingEnemy            천장 적
         └── ABossEnemy               보스
 
+AActor
+├── 퍼즐 오브젝트
+│   ├── ABaseDoor                    문 공통
+│   │   ├── AHingedDoor              여닫이문
+│   │   └── ASlidingDoor             미닫이문
+│   ├── AInteractSwitch              상호작용 스위치
+│   │   └── ALeverSwitch             레버
+│   ├── APressureSwitch              압력 발판
+│   │   └── APlayerDetectTrap        플레이어 감지 함정
+│   ├── AMovingPlatform              움직이는 발판
+│   ├── ABreakablePlatform           부서지는 발판
+│   ├── AFallingObject               낙하 오브젝트
+│   ├── ABurnableVine                태울 수 있는 덩굴
+│   ├── AStealthZone                 은신 구역
+│   └── AVentPassage                 환풍구 통로
+└── 함정
+    ├── ADamageTrap                  가시 등 피해 함정
+    ├── AArrowTrapActor              화살 발사기
+    ├── ATrapArrowActor              함정 화살
+    └── ASafePointVolume             함정 피격 후 복귀 지점
+
 UGameplayAbility
 ├── UGABaseAttack                    기본 공격 콤보
 ├── UGAAssassinateBase               암살 공통 (대상 검증, 몽타주, 히트스톱)
