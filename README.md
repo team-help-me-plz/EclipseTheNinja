@@ -142,6 +142,61 @@
 
 ---
 
+---
+## 클래스 구조
+
+### 상속 관계
+
+```
+ACharacter
+└── ABaseCharacter                   공통 캐릭터 (ASC 보유, 시작 어빌리티 부여)
+    ├── APlayerCharacter             플레이어
+    └── AEnemy                       일반 적
+        ├── AKunaiEnemy              수리검 적
+        ├── ATorchEnemy              횃불 적
+        ├── ACeilingEnemy            천장 적
+        └── ABossEnemy               보스
+
+UGameplayAbility
+├── UGABaseAttack                    기본 공격 콤보
+├── UGAAssassinateBase               암살 공통 (대상 검증, 몽타주, 히트스톱)
+│   ├── UGAAssassinate               일반 암살
+│   ├── UGAAerialAssassinate         공중 암살
+│   └── UGABelowAssassinate          하단 암살
+├── UGAParry                         패링
+├── UGAWallAttach / UGAWallSlide     벽 붙기 / 벽 미끄러지기
+├── UGALedgeHang / UGALedgeClimb     난간 매달리기 / 오르기
+├── UGACooldownBase                  쿨다운 공통
+│   ├── UGASwiftStrike               질풍참
+│   ├── UGACloneTech                 분신
+│   ├── UGAElementalFire             화염 공격
+│   └── UGAThrowKunai                수리검 던지기 (적)
+├── UGACeilingAmbush                 천장 기습 (적)
+├── UGASummonAllies                  부하 소환 (보스)
+├── UGABossExecution                 보스 처형기
+└── UGABossPatternBase               보스 패턴 공통
+    ├── UGABossSlashWave
+    └── UGABossPatternAttack
+        └── UGABossGaleSlash
+```
+
+`ABaseCharacter`는 입력 ID와 어빌리티 클래스를 묶은 배열 하나로 시작 어빌리티를 부여합니다. 플레이어, 적, 보스가 같은 방식으로 어빌리티를 받습니다.
+
+### 주요 서브시스템과 컴포넌트
+
+| 클래스 | 종류 | 역할 |
+|---|---|---|
+| `UEclipseStageManagerSubsystem` | 월드 서브시스템 | 스테이지 진입 시 에셋 비동기 로드, 이펙트 미리 재생 |
+| `UEclipseAssetManager` | 에셋 매니저 | 게임 데이터, 에셋 세트, 스테이지 정의 관리 |
+| `UCheckpointSubsystem` | 월드 서브시스템 | 체크포인트 등록과 부활 |
+| `UNoiseSubsystem` | 월드 서브시스템 | 소음 발생과 전달 |
+| `UImpactFrameSubsystem` | 월드 서브시스템 | 타격 순간 화면 효과 |
+| `UInputGlyphSubsystem` | 로컬 플레이어 서브시스템 | 마지막 입력 장치 감지, 키·버튼 아이콘 전환 |
+| `UEnemyDetectionComponent` | 컴포넌트 | 적의 시야·소음 감지와 경계 게이지 |
+| `UAssassinateTargetComponent` | 컴포넌트 | 암살 가능한 대상 표시와 판정 |
+
+---
+
 ## 다운로드
 
 [**최신 릴리스 받기 →**](https://github.com/team-help-me-plz/EclipseTheNinja/releases/latest)
